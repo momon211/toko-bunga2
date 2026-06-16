@@ -11,7 +11,17 @@ class StoreController extends Controller
     {
         $categories = Category::latest()->get();
 
-        return view('user.store', compact('categories'));
+        $products = Product::with('category')
+            ->latest()
+            ->get();
+
+        return view(
+            'user.store',
+            compact(
+                'categories',
+                'products'
+            )
+        );
     }
 
     public function category(Category $category)

@@ -61,33 +61,15 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    /*
-    |--------------------------------------------------------------------------
-    | Dashboard
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/dashboard', function () {
         return view('user.dashboard');
     })->name('dashboard');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Store
-    |--------------------------------------------------------------------------
-    */
 
     Route::get('/store', [StoreController::class, 'index'])
         ->name('store');
 
     Route::get('/store/category/{category}', [StoreController::class, 'category'])
         ->name('store.category');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Catalog
-    |--------------------------------------------------------------------------
-    */
 
     Route::get('/catalog', function () {
 
@@ -96,12 +78,6 @@ Route::middleware('auth')->group(function () {
         return view('user.catalog', compact('products'));
 
     })->name('catalog');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Payment Account
-    |--------------------------------------------------------------------------
-    */
 
     Route::get('/payment/register', [PaymentAccountController::class, 'create'])
         ->name('payment.create');
@@ -121,23 +97,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/payment/change-pin', [PaymentAccountController::class, 'changePin'])
         ->name('payment.change-pin');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Payment
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/payment/{order}', [PaymentController::class, 'show'])
         ->name('payment.show');
 
     Route::post('/payment/{order}', [PaymentController::class, 'process'])
         ->name('payment.process');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Orders
-    |--------------------------------------------------------------------------
-    */
 
     Route::post('/order/{product}', [OrderController::class, 'store'])
         ->name('order.store');
@@ -153,12 +117,6 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])
         ->name('order.destroy');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Logout
-    |--------------------------------------------------------------------------
-    */
 
     Route::post('/logout', LogoutController::class)
         ->name('logout');
